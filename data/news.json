@@ -1,5 +1,5 @@
 {
-  "currentEdition": "2026-11-10",
+  "currentEdition": "2026-12-09",
   "editions": [
     {
       "id": "2026-11-01",
@@ -381,6 +381,346 @@
               "Recommendation 3: Disable self-registration on internal tools, or require approval and multi-factor authentication for every account created, not only for staff accounts.",
               "Recommendation 4: Alert on unfamiliar accounts, and treat them as potential data-access incidents until logs prove otherwise.",
               "Recommendation 5: Keep long-lived access and audit logs, and minimize archived identity documents, since data you no longer store cannot be exposed."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09",
+      "date": "2026-12-09",
+      "title": "Security Briefing — December 9, 2026",
+      "stories": [
+        {
+          "slug": "ircc-access-card-system-breach-2026-12-07",
+          "title": "IRCC confirms a cyberattack on its access-card system that exposed data on about 18,000 people",
+          "date": "2026-12-07",
+          "category": "Government Breach / Physical Access Card System",
+          "sourceName": "The Canadian Press via CTV News",
+          "sourceUrl": "https://ctvnews.ca/canada/article/immigration-department-says-personal-data-of-about-18000-people-hit-by-cyberattack",
+          "image": "assets/images/ircc.png",
+          "summary": "In plain English: Immigration, Refugees and Citizenship Canada (IRCC) says attackers got into the system it uses to manage and issue staff access cards, and that the personal data of about 18,000 people who hold IRCC access cards was compromised. IRCC became aware of the incident on November 5, 2026 and shut the system down to investigate. CBC News reported it on December 4, and IRCC confirmed it on December 7. According to CBC's reporting, the exposed data includes names, ID card photos, dates of birth and security clearance levels. The incident involves the employee access-card system, and the sources reviewed do not say that immigration applicants' files were involved. IRCC says it is working with the Canadian Centre for Cyber Security and law enforcement, that affected people have been notified, and that this incident is not related to a separate suspected AI-powered attack on the Global Affairs Canada export permit system reported the week before. How the attackers got in has not been disclosed. Figures are as of the December 7, 2026 confirmation and may change.",
+          "attackChain": [
+            {
+              "stage": "Initial Access",
+              "description": "Not publicly confirmed. IRCC has not said how the attackers reached the access-card system and said it could not give further details while the investigation continues. An internal memo reported by CBC says the department knew it was a cyberattack, which rules out an accidental exposure."
+            },
+            {
+              "stage": "Execution",
+              "description": "In plain English: the attackers got into the system that stores the details printed on and linked to staff passes. Reports say the system holds names, ID card photos, dates of birth and security clearance levels. The sources reviewed do not describe what the attackers did inside the system, or whether they copied the data or only viewed it, so the department treats the information as potentially compromised."
+            },
+            {
+              "stage": "Persistence",
+              "description": "Not publicly confirmed. IRCC shut the affected system down on November 5, 2026 once it learned of the incident, and is working to replace the access-card system. No details have been published about how long the attackers had access or whether any backdoors were found."
+            },
+            {
+              "stage": "Impact",
+              "description": "Confidentiality: personal information of about 18,000 people with IRCC access cards, reported by CBC as names, ID card photos, dates of birth and security clearance levels. The security clearance level is the most sensitive item, because it tells an attacker which staff hold higher levels of trust. Availability: the access-card system was taken offline. Not reported: any exposure of immigration applicants' files, or any misuse of the stolen data."
+            }
+          ],
+          "timeline": [
+            {
+              "date": "2026-11-05",
+              "event": "IRCC becomes aware of the cyber incident and shuts down the access-card system to investigate."
+            },
+            {
+              "date": "2026-11-30",
+              "event": "A separate incident is revealed: a suspected AI-powered attack on Global Affairs Canada's export permit system (NEXCOL). IRCC later says its own incident is unrelated."
+            },
+            {
+              "date": "2026-12-04",
+              "event": "CBC News first reports the IRCC breach, citing an internal memo that told staff to assume some of their pass-related information may have been compromised."
+            },
+            {
+              "date": "2026-12-07",
+              "event": "IRCC confirms the incident to The Canadian Press by email, says affected people have been notified, and says it is working with the Canadian Centre for Cyber Security and law enforcement."
+            }
+          ],
+          "impact": "Confirmed by IRCC: a cybersecurity incident that compromised the personal data of about 18,000 people with IRCC access cards; affected people have been notified. Reported by CBC: names, ID card photos, dates of birth and security clearance levels. Unknown or not stated: how the attackers got in, who is behind the attack, how long they had access, whether data was copied out, and whether any of it has been misused. IRCC has also not said how the number of 18,000 was reached or whether it includes both current staff and others who hold cards.",
+          "response": "IRCC shut down the affected system on the day it learned of the incident, notified the people affected, and brought in the Canadian Centre for Cyber Security and law enforcement. It is working to replace the access-card system. Prime Minister Mark Carney said the week before, in connection with the separate Global Affairs incident, that AI-powered attacks are likely to become more common. The delay between the discovery on November 5 and the public confirmation on December 7 came after the media report, not before it.",
+          "rootCause": "The root cause has not been publicly confirmed. IRCC has not disclosed the weakness that let attackers into the access-card system and says it cannot provide further details during the investigation.",
+          "observations": {
+            "lessons": [
+              "Lesson 1: Badge and access-card systems are real targets. They hold identity data and clearance levels, and they sit next to the physical security of government buildings, so a breach affects more than privacy.",
+              "Lesson 2: Security clearance levels make staff data more valuable. Knowing who holds a higher clearance helps attackers choose people to phish or approach, even when no secrets were stolen.",
+              "Lesson 3: Staff were told before the public. The internal memo reached the media first, which shows how a breach affecting employees becomes public quickly even when the organization is not ready to say more.",
+              "Lesson 4: Two incidents in the same government in the same weeks do not have to be linked. IRCC said so explicitly, and clear statements about what is not related help stop speculation.",
+              "Lesson 5: Shutting down a system limits damage but also removes a service. IRCC took the system offline on day one and now has to replace it, which is a real cost of containment."
+            ],
+            "recommendations": [
+              "Recommendation 1: Keep identity and badge systems on segmented networks with strong authentication for administrators, and limit which internal systems can query or export the card database.",
+              "Recommendation 2: Store only the fields a card system needs, and keep sensitive attributes such as clearance level separate from the card record where possible.",
+              "Recommendation 3: Log and alert on bulk reads and exports from identity databases, so unusual queries are noticed early.",
+              "Recommendation 4: Tell affected staff quickly with clear guidance, including warnings about phishing messages that use their name, photo or clearance details.",
+              "Recommendation 5: Keep an incident communications plan that covers internal memos, regulators and the press together, since a memo can become a news story within days."
+            ]
+          }
+        },
+        {
+          "slug": "nestle-emperador-80m-ransom-claim-2026-12-07",
+          "title": "Nestlé investigates a possible breach as the Emperador group demands $80M, a record ransom demand",
+          "date": "2026-12-07",
+          "category": "Data Theft Extortion / Food and Beverage",
+          "sourceName": "Help Net Security (citing Cyberattaque.org)",
+          "sourceUrl": "https://www.helpnetsecurity.com/2026/12/09/nestle-cyberattack-breach-claims/",
+          "image": "assets/images/nestle.png",
+          "summary": "In plain English: a ransomware group called Emperador says it stole data from Nestlé, the Swiss food and drinks company, and is demanding $80 million in Bitcoin or Monero to keep it private. The claim appeared on December 6, 2026, and the group added Nestlé to its leak site with a 20-day countdown that points to about December 26. Nestlé said on December 7 that it is investigating indications of a cybersecurity incident and has brought in third-party experts, and that it has found no impact on operations so far. It has not confirmed that data was stolen, or mentioned any ransom or either group. Emperador claims 51 GB across about 360,000 files, including about 987,900 employee records, 138,421 ID photos, 354,000 benefits records, customer personal data and 24.4 million payment-related log messages. A second group, The Cabal, made a separate claim on December 7 with a similar record count. The $80 million demand is larger than the largest ransom payment known to have been made, which Fortune puts at $75 million paid by Cencora in 2024. All data claims are unverified. Figures are as of December 9, 2026 and may change.",
+          "attackChain": [
+            {
+              "stage": "Initial Access",
+              "description": "Not publicly confirmed. Nestlé has not said how any attacker got in. Help Net Security notes that two groups with near-identical record counts could mean both bought access from the same initial access broker, that the groups are working together, or that one reposted what the other stole. There is no confirmed link between them."
+            },
+            {
+              "stage": "Execution",
+              "description": "In plain English: the groups claim to have copied data and are threatening to publish it, with no sign of locked files. Emperador's claim includes Nestlé's Microsoft Azure Active Directory (now Entra ID, the service that manages employee logins) and computer secrets tied to the NestPay payment system. Cyberattaque.org reviewed a sample archive and found about 500 Entra ID accounts, around 61% of which appear to belong to external guests. The sample held no complete card numbers or usable card security codes and only one ID photo. Its authenticity could not be confirmed."
+            },
+            {
+              "stage": "Persistence",
+              "description": "Not publicly confirmed. Log timestamps in the sample go back to October 8, 2026, two months before Emperador went public, which if genuine would suggest access or collection well before the claim. Nestlé has not said how long any intrusion lasted."
+            },
+            {
+              "stage": "Impact",
+              "description": "Claimed by Emperador and unverified: 51 GB in about 360,000 files; about 987,900 employee records; 138,421 ID photos; 24.4 million payment-related log messages; 354,000 social-benefits records; customer personal data; and NestPay secrets. Claimed by The Cabal and unverified: 987,400 user records (369 MB) from the Entra directory with names, email addresses, usernames, job titles, phone numbers, office locations and account statuses. Reported by Grocery Gazette: email addresses linked to business contacts at companies including SAP, DHL, UPS and Compass Group. Confirmed by Nestlé: an investigation is under way and no operational impact has been found so far."
+            }
+          ],
+          "timeline": [
+            {
+              "date": "2026-10-08",
+              "event": "Earliest log timestamps in the sample reviewed by Cyberattaque.org, which could not confirm the sample's authenticity."
+            },
+            {
+              "date": "2026-12-06",
+              "event": "Emperador lists Nestlé on its leak site and demands $80 million in Bitcoin or Monero, with a 20-day countdown to about December 26."
+            },
+            {
+              "date": "2026-12-07",
+              "event": "Nestlé posts a statement that it is investigating indications of a cybersecurity incident and has engaged third-party experts. The Cabal separately claims a breach and leaks a 369 MB set of 987,400 directory records."
+            },
+            {
+              "date": "2026-12-09",
+              "event": "Help Net Security and other outlets report both claims; Nestlé has not confirmed whether employee or customer data was taken."
+            },
+            {
+              "date": "2026-12-26",
+              "event": "Date on which Emperador threatens to publish the data. This is the attackers' deadline, not a confirmed release date."
+            }
+          ],
+          "impact": "Confirmed by Nestlé: it is investigating a possible cybersecurity incident with outside experts, and has found no impact on operations so far. Claimed and unverified: Emperador's 51 GB and about 360,000 files, with the record counts listed above, and The Cabal's 987,400 directory records. Unknown or not stated: whether any data was really stolen, how the attackers got in, whether the two groups are linked, whether the ransom demand reached Nestlé, and whether employees, customers or business partners need to act. Reports also say Emperador was behind an attack on the Swiss cement maker Holcim last month, and that Roche disclosed a possible cyberattack earlier in December, though the sources do not link the cases.",
+          "response": "Nestlé published a short statement on December 7 saying it is investigating indications of a cybersecurity incident, has engaged third-party cybersecurity experts to assess its nature and scope, and will take appropriate steps as the investigation progresses. It has not named the groups, mentioned a ransom, or said whether any data was taken. Commentators quoted in the reports note that headline demands such as $80 million are often an opening tactic to drive media attention and not a realistic figure.",
+          "rootCause": "The root cause has not been publicly confirmed. Nestlé has not described how an attacker could have gained access. The claims suggest the Entra ID directory and the NestPay payment systems were involved, but those details come from the attackers and the French site that reviewed their sample.",
+          "observations": {
+            "lessons": [
+              "Lesson 1: A record ransom demand is not a record breach. The $80 million figure is a demand reported by the attackers, and no payment has been made, so a briefing should keep the number separate from confirmed facts.",
+              "Lesson 2: Data theft extortion does not need encryption. There is no evidence that Nestlé's systems were encrypted or that operations were disrupted, yet the threat of publication creates the pressure.",
+              "Lesson 3: Identity directories are a prize. Claims centred on Microsoft Entra ID show how a directory of employees and external guests can map an organization and support phishing and fraud.",
+              "Lesson 4: Guest accounts widen the exposure. About 61% of the accounts in the sample reviewed appear to belong to external guests, which shows that partner and contractor access lives in the same directory as employees.",
+              "Lesson 5: Matching numbers from two groups raise questions. Near-identical record counts could point to a shared access broker, cooperation or reposting, and they do not prove that the data is real."
+            ],
+            "recommendations": [
+              "Recommendation 1: Review Entra ID and Azure AD for stale guest accounts, excess privileges and unusual sign-ins, and require phishing-resistant multi-factor authentication for administrators.",
+              "Recommendation 2: Protect payment-system secrets in a managed vault with rotation, so a leaked configuration or log does not hand over working credentials. Rotate anything that may have been exposed.",
+              "Recommendation 3: Treat payment and application logs as sensitive data, with limits on what they record and how long they are kept.",
+              "Recommendation 4: Monitor leak sites and threat intelligence for your own name, and prepare a process for verifying a group's claims before responding publicly.",
+              "Recommendation 5: Prepare employees and partners for scam messages that use real names, job titles and benefits details, and give them a verified channel for checking messages."
+            ]
+          }
+        },
+        {
+          "slug": "college-board-ai-assisted-breach-2026-11-27",
+          "title": "College Board confirms a breach after students' passwords were changed on Thanksgiving, and says AI tools found the flaw",
+          "date": "2026-11-27",
+          "category": "Data Breach / Account Takeover / Education Platform",
+          "sourceName": "BleepingComputer (reporting College Board's security update)",
+          "sourceUrl": "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/",
+          "image": "assets/images/college-board.png",
+          "summary": "In plain English: College Board, the nonprofit behind the SAT, AP exams and the CSS Profile financial aid form, confirmed that attackers got into the systems used to create new accounts and to submit CSS Profile applications. The breach came to light when students received emails on Thanksgiving, November 26, 2026, saying their passwords had changed when they had not changed them. College Board says its preliminary view is that sophisticated AI tools were used, and told BleepingComputer that the attackers used AI-powered tools to find a vulnerability in the sign-up page for professional accounts. The attackers could start password resets for some users and see basic account details such as names and email addresses. College Board says only a small portion of its users are affected and that its repository of test scores and exam questions was not accessed. A third-party vendor that stores financial aid information had a separate breach at the same time, believed to be linked, and what it exposed is still being investigated. College Board has not said how many accounts are affected. Figures are as of the November 28 to December 2, 2026 reporting and may change.",
+          "attackChain": [
+            {
+              "stage": "Initial Access",
+              "description": "In plain English: the attackers found a weakness in the page where professionals sign up for College Board accounts and used it to get into College Board's systems. College Board told BleepingComputer that AI-powered tools were used to discover the vulnerability. The specific flaw has not been described publicly, and no group has claimed the attack."
+            },
+            {
+              "stage": "Execution",
+              "description": "Once inside, the attackers were able to start password resets for some accounts and view basic registration details such as names and email addresses. Affected students reported password-change notices that showed the same location, North Bergen, New Jersey. Some students said they could no longer log in with their old password or complete a manual reset."
+            },
+            {
+              "stage": "Persistence",
+              "description": "Not publicly confirmed. College Board has not said when the intrusion began or how long the attackers had access. It says it plans to issue password resets for affected students, test proctors and other professionals, and that more resets may follow as the investigation continues."
+            },
+            {
+              "stage": "Impact",
+              "description": "Confidentiality: names and email addresses submitted during registration. Integrity: unauthorized password resets that locked some students out of their accounts. Availability: College Board turned off new account registration and access to the CSS Profile, during the period when some financial aid deadlines fell as early as December 1 and the SAT took place on December 5. A separate breach at a third-party vendor that stores submitted financial aid information is under investigation; the CSS Profile and its document service collect data such as Social Security numbers, household income and tax documents. Not affected, according to College Board: its repository of test scores and exam questions."
+            }
+          ],
+          "timeline": [
+            {
+              "date": "2026-11-26",
+              "event": "Thanksgiving: students begin receiving emails saying their College Board passwords were changed, and report it on Reddit and to the press."
+            },
+            {
+              "date": "2026-11-27",
+              "event": "College Board publishes a security update confirming that attackers accessed account creation and CSS Profile systems, and says AI tools were likely involved. It is updated on Sunday, November 29."
+            },
+            {
+              "date": "2026-11-28",
+              "event": "BleepingComputer reports the confirmation, including College Board's statement that a vulnerability in the professional sign-up page was found with AI-powered tools and that a third-party vendor suffered a separate, linked breach."
+            },
+            {
+              "date": "2026-12-01",
+              "event": "Updated College Board guidance for users. Some college financial aid deadlines fall on this date, and College Board says it is working on ways to help families finish applications or extend deadlines."
+            },
+            {
+              "date": "2026-12-05",
+              "event": "SAT exam date; College Board had planned to brief the professionals who administer the test about the incident."
+            }
+          ],
+          "impact": "Confirmed by College Board: unauthorized access to systems used to create accounts and to submit CSS Profile applications; names and email addresses accessed; password resets initiated for some users; new account registration and CSS Profile access temporarily switched off; test scores and exam questions not accessed. Reported: a separate breach at a third-party vendor storing financial aid information, believed to be linked. Unknown or not stated: the number of affected accounts, what the vendor breach exposed, how long the attackers had access, who is behind it, and when registration and the CSS Profile will be fully restored.",
+          "response": "College Board turned off new account registration and CSS Profile access, added security protections, brought in third-party cybersecurity experts and said it would issue password resets for affected students, proctors and professionals. It posted a security update page and said it would never ask for a previous password or Social Security number during the reset process. It is working on ways to help families finish financial aid applications or extend deadlines. Security guidance for students and parents stresses typing the College Board address yourself instead of clicking links in emails, changing the password on every account that shares it, and keeping records of the notices received.",
+          "rootCause": "The root cause has not been publicly confirmed. College Board says attackers used AI-powered tools to find a vulnerability in the sign-up page for professional accounts, and that this gave access to its account creation and CSS Profile systems. The nature of the flaw has not been disclosed, and the link to the vendor breach is described as a belief, not a confirmed finding.",
+          "observations": {
+            "lessons": [
+              "Lesson 1: Account takeover can show up first as an integrity problem. Students noticed unrequested password-change emails before the organization announced anything, as with the unauthorized password changes in the Capcom incident in the November 1 edition.",
+              "Lesson 2: Sign-up and registration pages are part of the attack surface. A flaw in the professional account sign-up page was enough to reach internal systems, so every account-creation path needs the same review as the login page.",
+              "Lesson 3: Timing is part of the impact. The attack landed over a holiday weekend with support closed, just before financial aid deadlines and an exam date, which made the disruption worse than the data exposed.",
+              "Lesson 4: AI makes finding flaws faster. College Board says AI tools found the weakness, which shortens the time between a vulnerability existing and someone locating it, and the claim is the organization's own preliminary assessment.",
+              "Lesson 5: Your vendors hold your data too. A third-party vendor storing financial aid submissions was breached at the same time, so the scope of an incident depends on partners as well as your own systems."
+            ],
+            "recommendations": [
+              "Recommendation 1: Review every account-registration and recovery path with the same testing as the main login, including endpoints meant for professionals, partners or staff.",
+              "Recommendation 2: Alert on unusual spikes in password-reset requests and password changes, especially from one location or network range across many accounts.",
+              "Recommendation 3: Make sure password-change and reset notices explain how to lock or recover the account, and keep support reachable during holidays and deadline periods.",
+              "Recommendation 4: Offer multi-factor authentication or passkeys for accounts that hold financial or identity documents, and require re-authentication before sensitive changes.",
+              "Recommendation 5: For users: type the organization's address yourself instead of following email links, change the password everywhere it was reused, and watch for phishing that pretends to be the breach notice."
+            ]
+          }
+        },
+        {
+          "slug": "java4shell-openjdk-base64-cve-2026-114938-2026-11-17",
+          "title": "Java4Shell: an OpenJDK Base64 decoder flaw can corrupt memory and may lead to remote code execution",
+          "date": "2026-11-17",
+          "category": "Java Runtime Vulnerability / Memory Corruption",
+          "sourceName": "Tenable Research",
+          "sourceUrl": "https://www.tenable.com/blog/java4shell-cve-2026-114938-frequently-asked-questions-about-openjdk-rce-vulnerability",
+          "image": "assets/images/java4shell.png",
+          "summary": "In plain English: Base64 is a common way of turning binary data into text, and applications use it for login details and file uploads. Java has a fast path for decoding Base64 on certain Intel and AMD processors, and a bug in that fast path lets a specially crafted input write data past the end of the memory set aside for the result. The flaw is tracked as CVE-2026-114938 and nicknamed Java4Shell by Calif, the security firm that found it. Oracle scores it 8.1 on CVSS 3.1, and Calif scores it 9.2 under CVSS 4.0. Calif says attackers could read an application's memory, in the style of Heartbleed, or run their own code, and showed code execution against applications such as Atlassian Jira, Confluence, Keycloak, Jenkins and Artifactory in default setups. Oracle released fixed Java builds on November 17, 2026, with updates for the Java 17, 21, 25 and 27 lines and for other distributions. Only x86-64 systems with AVX-512 VBMI are exposed, ARM systems are not, and Calif says each application needs its own exploit. Figures are as of the Tenable update of December 2, 2026 and may change.",
+          "attackChain": [
+            {
+              "stage": "Initial Access",
+              "description": "Potential, not a confirmed attack. An attacker with no login sends a crafted Base64 string to any part of a Java application that decodes untrusted Base64 data, such as an authentication header or a file upload. Calif triggered the bug with 64 repeated characters followed by an equals sign, and 128 repeated characters on older OpenJDK 17 builds. Oracle says the flaw is only exploitable when an application passes untrusted data to the affected Java APIs."
+            },
+            {
+              "stage": "Execution",
+              "description": "In plain English: the fast decoder writes bytes beyond its output array, which corrupts neighbouring memory. Calif describes two uses: reading memory that may hold keys and tokens (it calls this JavaBleed), and running attacker code on the server. Calif and others say there is no universal exploit, that an exploit has to be adapted to each application, and that failed attempts can crash the application. VulnCheck says crashing is easy but code execution takes substantially more work."
+            },
+            {
+              "stage": "Persistence",
+              "description": "Not applicable to the flaw itself. Any persistence would come from what an attacker does after getting code execution on a server. The exposure lasts as long as a vulnerable Java build runs on an affected processor, including inside containers, vendor products and bundled runtimes that are patched on their own schedule."
+            },
+            {
+              "stage": "Impact",
+              "description": "Potential impact: disclosure of memory contents, application crashes, or remote code execution on servers running affected Java builds. Reported exposure: GreyNoise reported exploitation attempts as of November 18 without confirming successful exploitation, and the flaw was not in CISA's Known Exploited Vulnerabilities catalog at that time. Atlassian published an advisory on December 1 covering its Data Center products and said Atlassian Cloud is not affected. Calif says even a Java client program can be compromised if it connects over TLS to a server that an attacker controls."
+            }
+          ],
+          "timeline": [
+            {
+              "date": "2026-11-17",
+              "event": "Calif says the flaw leaked ahead of a fix. Oracle releases its November Critical Security Patch Update with fixed Java builds, the OpenJDK Vulnerability Group publishes an advisory, CISA and Canada's Cyber Centre issue alerts, and Calif publishes its technical write-up with a proof of concept that triggers the bug without taking control."
+            },
+            {
+              "date": "2026-11-18",
+              "event": "GreyNoise reports exploitation attempts and scanning, VulnCheck says a working exploit is available to its customers, and a researcher reports building an application-specific exploit. Keycloak recommends a startup option as a temporary mitigation."
+            },
+            {
+              "date": "2026-11-19",
+              "event": "Red Hat and other vendors release fixed packages and container images, and Tenable adds its own product statement. Ubuntu fixes had been released on November 18."
+            },
+            {
+              "date": "2026-12-01",
+              "event": "Atlassian publishes its advisory for Bamboo, Bitbucket, Confluence, Jira and Jira Service Management Data Center, rating the issue 9.2 under CVSS 4.0."
+            },
+            {
+              "date": "2026-12-02",
+              "event": "Tenable updates its FAQ with its own affected products and patches."
+            }
+          ],
+          "impact": "Confirmed: a memory corruption flaw in OpenJDK's Base64 decoder, fixed in Oracle's November 17, 2026 update; affected lines are Java 17 (from 17.0.6), 21, 25 and 27, plus Oracle's Java 8 Enterprise Performance Pack build, and distributions built from OpenJDK such as Amazon Corretto, Eclipse Temurin, Microsoft Build of OpenJDK, Azul Zulu, BellSoft Liberica, SAP SapMachine and Red Hat OpenJDK. Exposure needs an x86-64 processor with AVX-512 VBMI (for example Intel Ice Lake, Sapphire Rapids, Emerald Rapids and Granite Rapids Xeons, and AMD Zen 4 or newer); ARM64 is not affected, and the OpenJDK advisory does not list standard Java 8 or Java 11. Unknown: how many production systems are exploitable, and whether any attack has succeeded in the wild.",
+          "response": "Oracle released fixed builds 17.0.21.1, 21.0.13.1, 25.0.5.1 and 27.0.1.1, plus 8u513-perf for the Java 8 Enterprise Performance Pack, and other vendors followed with their own builds. CISA urged immediate patching and Canada's Cyber Centre issued advisory AL26-029. Calif identified two stopgaps, the Java options -XX:-UseBASE64Intrinsics and -XX:UseAVX=2, and said the second works only on x86-64 because Java on ARM fails to start with it. Calif is holding back its exploits for individual products for now. Keycloak, Atlassian and Tenable published product-specific guidance and updated images.",
+          "rootCause": "The flaw is in an optimized Base64 decoding routine in the HotSpot runtime that uses AVX-512 VBMI instructions on supported x86-64 processors. Malformed input makes the routine write 62 or 63 bytes beyond the allocated output array, according to Blackpoint Cyber's analysis, which also reproduced JVM crashes through repeated unauthenticated HTTP requests to a local Spring Boot application using Spring Security. Calif used AI to help find and test the flaw.",
+          "observations": {
+            "lessons": [
+              "Lesson 1: Performance shortcuts add risk. The bug was in a specialized decoder written to make Base64 faster, and a safe language runtime can still contain memory-unsafe native code underneath.",
+              "Lesson 2: The CVSS score depends on who rates it. Oracle's 8.1 and Calif's 9.2 describe the same flaw, because attack complexity is high and the potential impact is severe, so teams should read the conditions as well as the number.",
+              "Lesson 3: Hardware decides exposure. The flaw matters only on x86-64 processors with AVX-512 VBMI, which means an asset inventory has to include CPU features and not just Java versions.",
+              "Lesson 4: Java hides inside other products. Atlassian, Keycloak, Jenkins and Artifactory all ship or depend on a JVM, so fixing the JDK on one server does not cover bundled runtimes and container images.",
+              "Lesson 5: Disclosure sometimes leaks first. Calif said details leaked before a fix, so it published its write-up once Oracle's patch was out, which shows how little time defenders can count on."
+            ],
+            "recommendations": [
+              "Recommendation 1: Update to the fixed build for your distribution (for example 17.0.21.1, 21.0.13.1, 25.0.5.1 or 27.0.1.1 for Oracle and Temurin) and check each vendor's own version numbers.",
+              "Recommendation 2: Find affected JVMs in containers, vendor appliances and bundled runtimes, and rebuild images instead of only patching hosts.",
+              "Recommendation 3: Where you cannot patch yet, consider the -XX:-UseBASE64Intrinsics startup option as a temporary measure, and test it first, since it changes how the JVM runs.",
+              "Recommendation 4: Check which servers have AVX-512 VBMI (on Linux the avx512f, avx512bw, avx512vbmi and bmi2 flags) to prioritize the exposed ones, while still planning to patch all of them.",
+              "Recommendation 5: Add Java runtime inventory and fast patch rollout to your vulnerability management process, and watch vendor advisories for Java-based products such as Jira, Confluence and Jenkins."
+            ]
+          }
+        },
+        {
+          "slug": "teamviewer-cvss-10-cve-2026-125690-2026-12-07",
+          "title": "TeamViewer patches a CVSS 10.0 vulnerability chain that could allow code execution over a network",
+          "date": "2026-12-07",
+          "category": "Remote Access Software Vulnerability",
+          "sourceName": "The Hacker News (reporting TeamViewer's security bulletin)",
+          "sourceUrl": "https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html",
+          "image": "assets/images/teamviewer.png",
+          "summary": "In plain English: TeamViewer is remote access software that IT teams use to control computers from afar, which makes it a valuable target. On December 7, 2026 the company released security updates for all supported platforms that fix a critical vulnerability chain, tracked as CVE-2026-125690 with the maximum CVSS score of 10.0. TeamViewer says successful exploitation could let an attacker run code on affected devices over a network. An independent researcher reported it through the bug bounty program on December 4. The affected products are TeamViewer Remote, TeamViewer Tensor and TeamViewer ONE; TeamViewer DEX, Frontline and Engage are not affected. TeamViewer says there is no evidence that it has been exploited, and it has withheld technical details until customers have had time to update. The security firm watchTowr says it reproduced the vulnerability and that its impact is real, though some preconditions exist for targeted exploitation. Figures and details are as of December 7, 2026 and may change.",
+          "attackChain": [
+            {
+              "stage": "Initial Access",
+              "description": "Potential, not a confirmed attack. TeamViewer describes a chain of flaws that could let an attacker execute code on a device over a network, and has not published the technical details. watchTowr says it reproduced the issue and notes that preconditions exist for targeted exploitation. TeamViewer's temporary server-side measure limits affected clients to accepting connections only from partners they have connected to before."
+            },
+            {
+              "stage": "Execution",
+              "description": "In plain English: if the chain works as TeamViewer describes, an attacker could run commands on a computer that is running a vulnerable TeamViewer client, without the computer's user doing anything. The specific steps, the platforms where it works, and whether login is needed have not been published. Earlier TeamViewer flaws disclosed in October and November 2026 were different, and mostly needed a remote session or user action."
+            },
+            {
+              "stage": "Persistence",
+              "description": "Not applicable to the flaw itself. Remote access tools can give attackers a durable way into a network once they run code on a machine that has them installed, which is why watchTowr calls such tools a gold mine for attackers. Whether the fixed versions remove all of the exposure depends on updating every installed client."
+            },
+            {
+              "stage": "Impact",
+              "description": "Potential impact: code execution on any device running an affected version, with the access that remote management software typically has. Confirmed by TeamViewer: no evidence of exploitation in the wild so far, and no impact on DEX, Frontline or Engage. Confirmed by TeamViewer as a side effect of its protective measure: new connections to devices running an affected version are only possible after the device is updated."
+            }
+          ],
+          "timeline": [
+            {
+              "date": "2026-12-04",
+              "event": "An independent researcher reports the vulnerability chain to TeamViewer through its bug bounty program, late on Friday."
+            },
+            {
+              "date": "2026-12-05",
+              "event": "TeamViewer works through the weekend on updates for all supported platforms and puts a server-side protection in place."
+            },
+            {
+              "date": "2026-12-07",
+              "event": "TeamViewer releases the updates and publishes its security bulletin, saying it will add technical details once customers have had the chance to update. watchTowr reports that it has reproduced the vulnerability."
+            }
+          ],
+          "impact": "Confirmed by TeamViewer: a critical vulnerability chain, CVE-2026-125690, CVSS 10.0, affecting TeamViewer Remote, Tensor and ONE; fixes released on December 7, 2026 for all supported platforms; no evidence of exploitation. Confirmed by watchTowr: the issue was reproduced and its impact is real, though some preconditions exist. Unknown or not stated: the technical details, the exact versions and platforms affected, whether authentication is needed, and whether exploitation will follow now that updates are public.",
+          "response": "TeamViewer released updates for all supported platforms, applied a server-side measure so that affected clients only accept connections from partners they have connected to before, and urged all users to update immediately. For devices that cannot be updated at once, it recommends stopping the TeamViewer applications and services until the update is installed. watchTowr recommends inventorying TeamViewer clients across the organization, patching the ones that are legitimately used, and blocking DNS resolution for TeamViewer subdomains and traffic on port 5938 where the tool is not needed.",
+          "rootCause": "The root cause has not been publicly confirmed. TeamViewer describes it only as a vulnerability chain that could allow code execution over a network, and says it will publish more technical detail once users have updated.",
+          "observations": {
+            "lessons": [
+              "Lesson 1: Remote access tools are high-value targets. They are built to give control of a machine, so a flaw in them reaches deeper than a flaw in most applications.",
+              "Lesson 2: Vendors sometimes protect users before the patch is installed. TeamViewer's server-side restriction reduces risk for unpatched clients, but TeamViewer itself says it does not replace updating.",
+              "Lesson 3: Disclosure can wait for patching. Withholding technical details for a few days gives defenders a head start, though researchers who reproduce the bug can shorten that window.",
+              "Lesson 4: Shadow installs are the real exposure. Many organizations do not know every machine that has a remote access client installed, so an inventory is the first step in any response.",
+              "Lesson 5: A fast fix is still a fix to apply. TeamViewer shipped updates within days of the report, but the risk sits with each customer until their devices are updated."
+            ],
+            "recommendations": [
+              "Recommendation 1: Update TeamViewer Remote, Tensor and ONE to the latest version on every device now, and stop the services on devices that cannot be updated yet.",
+              "Recommendation 2: Inventory every TeamViewer client in the environment, including unmanaged and personal installs, and remove it where it is not needed.",
+              "Recommendation 3: Where remote access is not needed, block TeamViewer DNS names and port 5938 at the network edge, as watchTowr suggests.",
+              "Recommendation 4: Monitor for unexpected remote sessions and new TeamViewer installs, and restrict who can start inbound connections.",
+              "Recommendation 5: Treat remote monitoring and management tools as critical assets in vulnerability management, with a fast path for out-of-cycle patches."
             ]
           }
         }
